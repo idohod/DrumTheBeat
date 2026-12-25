@@ -60,7 +60,7 @@ function playBeatPattern(beatPattern, interval, level, fillPattern) {
         if (i == SIZE * BEAT_BARS) {
             // The last beat bar is over: stop its timer, then start the fill on this same step.
             clearInterval(beatInterval);
-            playFillPattern(interval, fillPattern);
+            playFillPattern(interval, fillPattern, beatPattern, level);
         }
         CrashElement.pause();
         CrashElement.currentTime = 0;
@@ -104,8 +104,10 @@ function ClearPattern(fillPattern) {
     });
 }
 
-function playFillPattern(interval, fillPattern) {
+// Plays the fill once. The beat goes on in the long gaps of the fill
+function playFillPattern(interval, fillPattern, beatPattern, level) {
     let i = 0;
+    const gaps = findGaps(fillPattern);
 
     FloorElement.volume = volumes.FloorVolume;
     SnareElement.volume = volumes.snareVolume;
@@ -122,6 +124,10 @@ function playFillPattern(interval, fillPattern) {
             clearInterval(fillInterval);
 
             stillPlaying = false;
+        }
+        if (gaps[i]) {
+            HHaudio(i, level);
+            BassAndSnareAudio(i, beatPattern);
         }
         playTheFill(fillPattern, i);
         i++;

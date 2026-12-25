@@ -1,5 +1,6 @@
 const SIZE = 16;
 const BEAT_BARS = 3; // the same beat is shown and played this many times before the fill
+const MIN_EMPTY = 4; // a gap in the fill at least this many columns long is filled with the beat
 var flag;
 var level;
 var currentPattern; // the pattern on the sheet, with its level and speed
@@ -62,6 +63,7 @@ document.getElementById("clear").addEventListener('click', function () {
 
     for (let bar = 1; bar <= BEAT_BARS; bar++)
         genBeat(bar).forEach(hideAll);
+    genBeat("Fill").forEach(hideAll);
 
     var temp = genAdvanceOrExpert();
     for (i = 0; i < temp.length; i++)
