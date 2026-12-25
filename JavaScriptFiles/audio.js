@@ -54,6 +54,7 @@ function playBeatPattern(beatPattern, interval, level, fillPattern) {
             BassAndSnareAudio(i, beatPattern);
         }
         if (i == SIZE) {
+            marker(i, false);
             // The beat is over: stop its timer, then start the fill on this same step.
             clearInterval(beatInterval);
             playFillPattern(interval, fillPattern);
@@ -155,17 +156,19 @@ function playTheFill(fillPattern, i) {
     }
 }
 
-// Highlights step i (0 to SIZE - 1) of the beat or the fill. i == SIZE is the end.
 function marker(i, fromFill) {
+    console.log("i: " + i + " fromFill: " + fromFill);
 
-    // Each sheet lays its notes out in SIZE equal columns, so a percentage of the
-    // sheet stays on the note at any width. After the last note, mark the end line.
-    const notes = document.getElementById(fromFill ? "Tom1container" : "HHcontainer");
-    // The + 0.5 points at the middle of the column, where the note is drawn.
-    const column = i < SIZE ? i + 0.5 : SIZE;
+    if (fromFill == false && i != SIZE)
+        theMarker.style.transform = `translateX(${100 * i}px) translateY(0px)`;
+    else if (fromFill == false && i == SIZE)
+        theMarker.style.transform = `translateX(${100 * i - 10}px) translateY(0px)`;
 
-    // Move the marker into the sheet being played, so its height matches that sheet.
-    notes.parentElement.appendChild(theMarker);
-    theMarker.style.left = `${100 * column / SIZE}%`;
+    else {
+        if (i != SIZE)
+            theMarker.style.transform = `translateX(${100 * i}px) translateY(100px)`;
+        else
+            theMarker.style.transform = `translateX(${100 * i - 10}px) translateY(100px)`;
+    }
     theMarker.style.visibility = "visible";
 }
