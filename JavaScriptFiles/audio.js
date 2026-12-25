@@ -54,10 +54,8 @@ function playBeatPattern(beatPattern, interval, level, fillPattern) {
             BassAndSnareAudio(i, beatPattern);
         }
         if (i == SIZE) {
-            playFillPattern(interval, fillPattern);
-
             clearInterval(beatInterval);
-           
+            playFillPattern(interval, fillPattern);
         }
         CrashElement.pause();
         CrashElement.currentTime = 0;
@@ -125,6 +123,9 @@ function playFillPattern(interval, fillPattern) {
 
     };
 
+    // setInterval waits one interval before its first call, so play the first
+    // fill step now to keep it exactly one step after the last beat step.
+    playNextFill();
     fillInterval = setInterval(playNextFill, interval);
 }
 
