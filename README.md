@@ -8,6 +8,7 @@ This project is a web-based drum beat and fill generator, designed to help users
 - **Multiple Difficulty Levels**: Choose between Beginner, Advanced, and Expert drum patterns.
 - **Interactive Interface**: Visualize the generated drum beats and fills in real-time.
 - **Audio Playback**: Play the generated beats and fills at a chosen speed (BPM) for enhanced practice and performance.
+- **Favourites**: Save a generated beat and fill with its speed and level, then play or delete it from the list. Favourites are stored in your browser, so they stay on that browser and device.
 - **User-Friendly**: Simple controls and clear navigation for a seamless experience.
 
 ## Technologies Used
@@ -37,7 +38,7 @@ While the website currently provides a robust drum beat and fill generation expe
   At present, the system generates one beat and one fill at a time. We plan to add functionality that allows users to generate multiple beats and fills simultaneously, offering more diverse practice options and complex sequences.
 
 - **Save, Load, and Select Beats and Fills**:  
-  We aim to connect the website to a database, allowing users to save their favorite beats and fills. This feature will enable users to load and select from their saved beats and fills, providing a personalized and persistent experience. Users will be able to store their patterns, revisit them at any time, and manage their collections effectively.
+  Favourites are currently saved in the browser only. We aim to connect the website to a database, allowing users to save their favorite beats and fills across devices. This feature will enable users to load and select from their saved beats and fills, providing a personalized and persistent experience. Users will be able to store their patterns, revisit them at any time, and manage their collections effectively.
 
 ## Contributing
 Contributions are welcome! Feel free to submit a pull request or open an issue to suggest improvements.

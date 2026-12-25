@@ -194,6 +194,17 @@
                     <div class="vertical-line line4"></div>
                 </div>
             </article>
+
+            <section class="favourites-panel" aria-labelledby="favouritesTitle">
+                <h2 id="favouritesTitle">Favourites</h2>
+                <form id="favouriteForm">
+                    <input type="text" id="favouriteName" maxlength="40" placeholder="Name (optional)" aria-label="Favourite name">
+                    <button class="favouriteButton" type="submit">Save this pattern</button>
+                    <span id="favouriteMessage" role="status"></span>
+                </form>
+                <p id="noFavourites">No favourites yet. They are saved in this browser only.</p>
+                <ul id="favouritesList"></ul>
+            </section>
         </div>
     </main>
     <section class="image-gallery">
@@ -223,6 +234,7 @@
     <script src="JavaScriptFiles/audio.js"></script>
     <script src="JavaScriptFiles/beat.js"></script>
     <script src="JavaScriptFiles/fill.js"></script>
+    <script src="JavaScriptFiles/favourites.js"></script>
 
 
 </body>

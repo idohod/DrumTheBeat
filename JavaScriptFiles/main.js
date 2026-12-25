@@ -1,6 +1,7 @@
 const SIZE = 16;
 var flag;
 var level;
+var currentPattern; // the pattern on the sheet, with its level and speed
 
 function generate(id, name, text) {
     const container = document.getElementById(id);
@@ -68,16 +69,20 @@ document.getElementById("clear").addEventListener('click', function () {
         hideAll(temp[i]);
 
     toPauseAll = true;
-    stillPlaying = false;
+    currentPattern = null;
+    stopPlaying();
 
-    clearInterval(beatInterval);
-    clearInterval(fillInterval);
     theMarker.style.transform = `translateX(0px) translateY(0px)`;
     theMarker.style.visibility = "hidden";
 
     const input = document.getElementById("BPM");
     input.value = 0;
 });
+function stopPlaying() {
+    stillPlaying = false;
+    clearInterval(beatInterval);
+    clearInterval(fillInterval);
+}
 //"MAIN"
 function setDifficulty(level, flag) {
 
@@ -95,4 +100,11 @@ function setDifficulty(level, flag) {
     var allBeat = genBeat();
     setHHVis(allBeat[0], level);
     BeatVisibility(allBeat[1], allBeat[2], level, flag, theFill);
+
+    currentPattern = {
+        level: level,
+        bpm: Number(document.getElementById("BPM").value),
+        beat: (level == "beginner" ? easyBeat : randomBeat).slice(),
+        fill: theFill.slice()
+    };
 }

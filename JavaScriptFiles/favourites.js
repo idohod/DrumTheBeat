@@ -1,0 +1,141 @@
+// Favourites are kept in this browser with localStorage, not in a database.
+const FAVOURITES_KEY = "drumTheBeat.favourites";
+
+const levelNames = {
+    beginner: "Beginner",
+    advance: "Advance",
+    Expert: "Expert"
+};
+
+const favouriteName = document.getElementById("favouriteName");
+const favouriteMessage = document.getElementById("favouriteMessage");
+const favouritesList = document.getElementById("favouritesList");
+
+function isPattern(arr, maxValue) {
+    return Array.isArray(arr) && arr.length == SIZE &&
+        arr.every(value => Number.isInteger(value) && value >= 0 && value <= maxValue);
+}
+
+function isFavourite(item) {
+    return item != null && typeof item.id == "string" && typeof item.name == "string" &&
+        Object.keys(levelNames).includes(item.level) &&
+        Number.isFinite(item.bpm) && item.bpm > 0 &&
+        isPattern(item.beat, 2) && isPattern(item.fill, 4);
+}
+
+// Storage can be blocked or hold damaged data, so skip anything that can't be played
+function readFavourites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVOURITES_KEY));
+        return Array.isArray(saved) ? saved.filter(isFavourite) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function writeFavourites(favourites) {
+    try {
+        localStorage.setItem(FAVOURITES_KEY, JSON.stringify(favourites));
+        return true;
+    } catch (error) {
+        favouriteMessage.textContent = "This browser could not store the change.";
+        return false;
+    }
+}
+
+function saveFavourite() {
+    if (currentPattern == null) {
+        favouriteMessage.textContent = "Choose a level to generate a pattern first.";
+        return;
+    }
+
+    // Save the speed shown in the BPM box, or the speed last played if the box is empty
+    const shownBPM = Number(document.getElementById("BPM").value);
+    const bpm = shownBPM > 0 ? shownBPM : currentPattern.bpm;
+    const name = favouriteName.value.trim() || `${levelNames[currentPattern.level]} beat`;
+
+    const favourites = readFavourites();
+    favourites.push({
+        id: `${Date.now()}-${Math.random()}`,
+        name: name,
+        level: currentPattern.level,
+        bpm: bpm,
+        beat: currentPattern.beat,
+        fill: currentPattern.fill
+    });
+
+    if (writeFavourites(favourites)) {
+        favouriteName.value = "";
+        favouriteMessage.textContent = `Saved "${name}".`;
+        showFavourites();
+    }
+}
+
+function playFavourite(favourite) {
+    stopPlaying();
+
+    // Fill every level's pattern so that Play Again repeats the favourite
+    level = favourite.level;
+    easyBeat = favourite.beat.slice();
+    randomBeat = favourite.beat.slice();
+    easyFill = favourite.fill.slice();
+    advanceFill = favourite.fill.slice();
+    expertFill = favourite.fill.slice();
+
+    document.getElementById("BPM").value = favourite.bpm;
+    favouriteMessage.textContent = `Playing "${favourite.name}".`;
+    setDifficulty(level, true);
+}
+
+function deleteFavourite(favourite) {
+    const remaining = readFavourites().filter(item => item.id != favourite.id);
+
+    if (writeFavourites(remaining)) {
+        favouriteMessage.textContent = `Deleted "${favourite.name}".`;
+        showFavourites();
+    }
+}
+
+function favouriteButton(text, favourite, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "favouriteButton";
+    button.textContent = text;
+    button.setAttribute("aria-label", `${text} ${favourite.name}`);
+    button.addEventListener("click", () => action(favourite));
+    return button;
+}
+
+function showFavourites() {
+    const favourites = readFavourites();
+    favouritesList.innerHTML = "";
+
+    favourites.forEach(favourite => {
+        const row = document.createElement("li");
+
+        const name = document.createElement("span");
+        name.className = "favouriteTitle";
+        name.textContent = favourite.name;
+
+        const details = document.createElement("span");
+        details.className = "favouriteDetails";
+        details.textContent = `${levelNames[favourite.level]}, ${favourite.bpm} BPM`;
+
+        row.append(name, details,
+            favouriteButton("Play", favourite, playFavourite),
+            favouriteButton("Delete", favourite, deleteFavourite));
+        favouritesList.appendChild(row);
+    });
+
+    document.getElementById("noFavourites").hidden = favourites.length > 0;
+}
+
+document.getElementById("favouriteForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    saveFavourite();
+});
+
+// Keep the list right when favourites change in another tab
+window.addEventListener("storage", showFavourites);
+
+showFavourites();
