@@ -155,13 +155,12 @@ function playTheFill(fillPattern, i) {
 
 function marker(i, fromFill) {
 
-    if (fromFill == false)
-        theMarker.style.transform = `translateX(${77 * i}px) translateY(0px)`;
-    else {
-        if (i != SIZE)
-            theMarker.style.transform = `translateX(${77 * i}px) translateY(130px)`;
-        else
-            theMarker.style.transform = `translateX(${77 * i - 10}px) translateY(130px)`;
-    }
+    // Each sheet lays its notes out in SIZE equal columns, so a percentage of the
+    // sheet stays on the note at any width. After the last note, mark the end line.
+    const notes = document.getElementById(fromFill ? "Tom1container" : "HHcontainer");
+    const column = i < SIZE ? i + 0.5 : SIZE;
+
+    notes.parentElement.appendChild(theMarker);
+    theMarker.style.left = `${100 * column / SIZE}%`;
     theMarker.style.visibility = "visible";
 }
