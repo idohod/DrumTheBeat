@@ -57,6 +57,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    grid-row: span 2; /* leaves room for the favourites under the sheets */
 }
 
 .sheets-panel {
@@ -231,6 +232,73 @@ button:hover {
     font-size: 16px;
 }
 
+/*favourites*/
+
+.favourites-panel {
+    min-width: 0;
+}
+
+.favourites-panel h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+#favouriteForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+#favouriteName {
+    height: 34px;
+    width: 220px;
+    padding: 0 8px;
+    font-size: 16px;
+}
+
+button.favouriteButton {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button.favouriteButton:hover {
+    background-color: #2980b9;
+}
+
+#favouritesList {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+#favouritesList li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid lightgray;
+}
+
+.favouriteTitle {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.favouriteDetails {
+    flex: 1;
+    min-width: 130px;
+}
+
 /*images*/
 
 .image-gallery {
@@ -293,6 +361,7 @@ footer div {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
         align-items: start;
+        grid-row: auto; /* one column on small screens */
     }
 
     #spanBPM {
@@ -301,6 +370,11 @@ footer div {
 
     .sheets-panel {
         overflow-x: auto;
+    }
+
+    /* name on its own line, so Play and Delete stay side by side */
+    .favouriteTitle {
+        flex-basis: 100%;
     }
 }
 
