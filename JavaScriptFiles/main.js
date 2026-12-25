@@ -33,29 +33,28 @@ document.getElementById("playAgain").addEventListener('click', function () {
         setDifficulty(level, true);
 });
 
-document.getElementById("beginner").addEventListener('click', function () {
-    level = "beginner";
+// Generate and play a new pattern. The level is saved only when the pattern really starts,
+// so a click that is ignored does not change what Play Again plays
+function playNewPattern(newLevel) {
     toPauseAll = false;
 
-    if (!stillPlaying)
-        setDifficulty(level, false);
+    if (stillPlaying || getBMP() == 0)
+        return;
+
+    level = newLevel;
+    setDifficulty(level, false);
+}
+
+document.getElementById("beginner").addEventListener('click', function () {
+    playNewPattern("beginner");
 });
 
 document.getElementById("advance").addEventListener('click', function () {
-    level = "advance";
-    toPauseAll = false;
-
-    if (!stillPlaying)
-        setDifficulty(level, false);
+    playNewPattern("advance");
 });
 
 document.getElementById("expert").addEventListener('click', function () {
-    level = "Expert";
-    toPauseAll = false;
-
-    if (!stillPlaying)
-        setDifficulty(level, false);
-
+    playNewPattern("Expert");
 });
 
 document.getElementById("clear").addEventListener('click', function () {
