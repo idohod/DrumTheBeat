@@ -1,4 +1,5 @@
 const SIZE = 16;
+const BEAT_BARS = 3; // the same beat is shown and played this many times before the fill
 var flag;
 var level;
 var currentPattern; // the pattern on the sheet, with its level and speed
@@ -59,9 +60,8 @@ document.getElementById("expert").addEventListener('click', function () {
 
 document.getElementById("clear").addEventListener('click', function () {
 
-    var tmp = genBeat();
-    for (i = 0; i < tmp.length; i++)
-        hideAll(tmp[i]);
+    for (let bar = 1; bar <= BEAT_BARS; bar++)
+        genBeat(bar).forEach(hideAll);
 
     var temp = genAdvanceOrExpert();
     for (i = 0; i < temp.length; i++)
@@ -97,9 +97,7 @@ function setDifficulty(level, flag) {
 
     var theFill = setFill(allFill[0], allFill[1], allFill[2], allFill[3], level, flag);
 
-    var allBeat = genBeat();
-    setHHVis(allBeat[0], level);
-    BeatVisibility(allBeat[1], allBeat[2], level, flag, theFill);
+    BeatVisibility(level, flag, theFill);
 
     // Remember what is on the sheet so it can be saved as a favourite.
     // slice() copies the arrays, so later changes to them don't change this pattern

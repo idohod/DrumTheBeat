@@ -7,7 +7,7 @@ This project is a web-based drum beat and fill generator, designed to help users
 ## Features
 - **Multiple Difficulty Levels**: Choose between Beginner, Advanced, and Expert drum patterns.
 - **Interactive Interface**: Visualize the generated drum beats and fills in real-time.
-- **Audio Playback**: Play the generated beats and fills at a chosen speed (BPM) for enhanced practice and performance.
+- **Audio Playback**: Play the generated beats and fills at a chosen speed (BPM) for enhanced practice and performance. The same beat is shown and played three times, followed by the fill.
 - **Favourites**: Save a generated beat and fill with its speed and level, then play or delete it from the list. Favourites are stored in your browser, so they stay on that browser and device.
 - **User-Friendly**: Simple controls and clear navigation for a seamless experience.
 

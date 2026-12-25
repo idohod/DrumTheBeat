@@ -1,10 +1,11 @@
 var randomBeat;
 var easyBeat;
 
-function genBeat() {
-    var fullHH = generate('HHcontainer', 'HH', 'X');
-    var fullSnare = generate('SnareContainer', 'Snare', 'O');
-    var fullBass = generate('BassContainer', 'Bass', 'O');
+// Make the notes of one beat bar (1 to BEAT_BARS)
+function genBeat(bar) {
+    var fullHH = generate('HHcontainer' + bar, 'HH', 'X');
+    var fullSnare = generate('SnareContainer' + bar, 'Snare', 'O');
+    var fullBass = generate('BassContainer' + bar, 'Bass', 'O');
 
     return [fullHH, fullSnare, fullBass];
 }
@@ -30,8 +31,17 @@ function HH16(fullHH) {
         fullHH[i].style.visibility = "visible";
 }
 
+// Show the same beat in every beat bar
+function showBeat(beatPattern, level) {
+    for (let bar = 1; bar <= BEAT_BARS; bar++) {
+        const [fullHH, fullSnare, fullBass] = genBeat(bar);
+        setHHVis(fullHH, level);
+        BeatResult(beatPattern, fullSnare, fullBass);
+    }
+}
+
 // Show or hide beats by level
-function BeatVisibility(fullSnare, fullBass, level, flag, fillPattern) {
+function BeatVisibility(level, flag, fillPattern) {
 
     var BPM = getBMP();
 
@@ -43,21 +53,21 @@ function BeatVisibility(fullSnare, fullBass, level, flag, fillPattern) {
     if (level == "beginner") {
 
         var tempo = BPM / 4;
-        BeatResult(easyBeat, fullSnare, fullBass);
+        showBeat(easyBeat, level);
         playBeatPattern(easyBeat, tempo, level, fillPattern,0);
     }
     else if (level == "advance") {
 
         var tempo = BPM / 4;
         var resBeat = checkBeatRandom(randomBeat, level);
-        BeatResult(resBeat, fullSnare, fullBass);
+        showBeat(resBeat, level);
         playBeatPattern(resBeat, tempo, level, fillPattern,0);
     }
     else {
 
         var tempo = BPM / 4;
         var exBeat = checkBeatRandom(randomBeat, level);
-        BeatResult(exBeat, fullSnare, fullBass);
+        showBeat(exBeat, level);
         playBeatPattern(randomBeat, tempo, level, fillPattern,0);
     }
 }

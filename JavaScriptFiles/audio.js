@@ -40,6 +40,7 @@ function getBMP() {
     }
 }
 
+// Plays the beat BEAT_BARS times in a row, then the fill once
 function playBeatPattern(beatPattern, interval, level, fillPattern) {
     let i = 0;
     stillPlaying = true;
@@ -48,13 +49,16 @@ function playBeatPattern(beatPattern, interval, level, fillPattern) {
     BassElement.volume = volumes.bassVolume;
     const playNextBeat = () => {
 
-        if (i < SIZE) {
-            marker(i, false);
-            HHaudio(i, level);
-            BassAndSnareAudio(i, beatPattern);
+        if (i < SIZE * BEAT_BARS) {
+            // i counts the steps of all the bars, so split it into a bar and a step in that bar
+            const bar = Math.floor(i / SIZE) + 1;
+            const step = i % SIZE;
+            marker(step, "HHcontainer" + bar);
+            HHaudio(step, level);
+            BassAndSnareAudio(step, beatPattern);
         }
-        if (i == SIZE) {
-            // The beat is over: stop its timer, then start the fill on this same step.
+        if (i == SIZE * BEAT_BARS) {
+            // The last beat bar is over: stop its timer, then start the fill on this same step.
             clearInterval(beatInterval);
             playFillPattern(interval, fillPattern);
         }
@@ -110,7 +114,7 @@ function playFillPattern(interval, fillPattern) {
     CrashElement.volume = volumes.crashVolume;
 
     const playNextFill = () => {
-        marker(i, true);
+        marker(i, "Tom1container");
 
         if (i == SIZE) {
             CrashElement.currentTime = 0;
@@ -155,17 +159,17 @@ function playTheFill(fillPattern, i) {
     }
 }
 
-// Highlights step i (0 to SIZE - 1) of the beat or the fill.
+// Highlights step i (0 to SIZE - 1) of the bar that holds the notes with this id.
 // i == SIZE is the closing crash: the marker stays on the last column, inside the row.
-function marker(i, fromFill) {
+function marker(i, notesId) {
 
-    const notes = document.getElementById(fromFill ? "Tom1container" : "HHcontainer");
+    const notes = document.getElementById(notesId);
     // The + 0.5 points at the middle of the column, where the note is drawn.
     const column = Math.min(i, SIZE - 1) + 0.5;
 
     // Move the marker into the sheet being played, so its height matches that sheet.
     notes.parentElement.appendChild(theMarker);
-    // The notes fill the sheet except 1px on each side (see #HHcontainer in the CSS),
+    // The notes fill the sheet except 1px on each side (see .HHcontainer in the CSS),
     // so this stays on the column at any width.
     theMarker.style.left = `calc(1px + (100% - 2px) * ${column / SIZE})`;
     theMarker.style.visibility = "visible";
