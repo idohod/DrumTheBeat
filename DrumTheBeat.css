@@ -100,15 +100,16 @@ main {
     z-index: 2;
 }
 #marker{
+
    
     background-color:yellow;
     border-radius: 20px;
     height: 100%;
     width: 30px;
-    left : 0;
+    left: 0;
     top: -8%;
     visibility: hidden;
-    transform: translateX(-10%);
+    margin-left: -15px; /* half the width: centers the marker on its left position */
     z-index: 0;
 
 }
