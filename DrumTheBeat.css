@@ -141,7 +141,7 @@ main {
     cursor: pointer;
 }
 
-#HHcontainer, #SnareContainer, #BassContainer,
+.HHcontainer, .SnareContainer, .BassContainer,
 #Tom1container, #Tom2container, #Snare1Container, #FloorContainer {
     position: absolute;
     left: 1px;
@@ -153,7 +153,7 @@ main {
     z-index: 3;
 }
 
-#HHcontainer {
+.HHcontainer {
     top: 4%;
 }
 
@@ -165,7 +165,7 @@ main {
     top: 30%;
 }
 
-#SnareContainer,
+.SnareContainer,
 #Snare1Container {
     top: 40%;
 }
@@ -174,7 +174,7 @@ main {
     top: 60%;
 }
 
-#BassContainer {
+.BassContainer {
     top: 80%;
 }
 

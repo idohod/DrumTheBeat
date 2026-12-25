@@ -1,10 +1,11 @@
 var randomBeat;
 var easyBeat;
 
-function genBeat() {
-    var fullHH = generate('HHcontainer', 'HH', 'X');
-    var fullSnare = generate('SnareContainer', 'Snare', 'O');
-    var fullBass = generate('BassContainer', 'Bass', 'O');
+// Make the beat notes of one row: a beat bar (1 to BEAT_BARS), or "Fill" for the fill row
+function genBeat(bar) {
+    var fullHH = generate('HHcontainer' + bar, 'HH', 'X');
+    var fullSnare = generate('SnareContainer' + bar, 'Snare', 'O');
+    var fullBass = generate('BassContainer' + bar, 'Bass', 'O');
 
     return [fullHH, fullSnare, fullBass];
 }
@@ -30,8 +31,28 @@ function HH16(fullHH) {
         fullHH[i].style.visibility = "visible";
 }
 
+// Show the beat in one row and return its notes
+function showBeatRow(row, beatPattern, level) {
+    const notes = genBeat(row);
+    setHHVis(notes[0], level);
+    BeatResult(beatPattern, notes[1], notes[2]);
+    return notes;
+}
+
+// Show the same beat in every beat bar, and in the long gaps of the fill
+function showBeat(beatPattern, level, fillPattern) {
+    for (let bar = 1; bar <= BEAT_BARS; bar++)
+        showBeatRow(bar, beatPattern, level);
+
+    // In the fill row, keep only the beat notes that are in a long gap
+    const gaps = findGaps(fillPattern);
+    showBeatRow("Fill", beatPattern, level).forEach(notes => {
+        hideAll(Array.from(notes).filter((note, i) => !gaps[i]));
+    });
+}
+
 // Show or hide beats by level
-function BeatVisibility(fullSnare, fullBass, level, flag, fillPattern) {
+function BeatVisibility(level, flag, fillPattern) {
 
     var BPM = getBMP();
 
@@ -43,21 +64,21 @@ function BeatVisibility(fullSnare, fullBass, level, flag, fillPattern) {
     if (level == "beginner") {
 
         var tempo = BPM / 4;
-        BeatResult(easyBeat, fullSnare, fullBass);
+        showBeat(easyBeat, level, fillPattern);
         playBeatPattern(easyBeat, tempo, level, fillPattern,0);
     }
     else if (level == "advance") {
 
         var tempo = BPM / 4;
         var resBeat = checkBeatRandom(randomBeat, level);
-        BeatResult(resBeat, fullSnare, fullBass);
+        showBeat(resBeat, level, fillPattern);
         playBeatPattern(resBeat, tempo, level, fillPattern,0);
     }
     else {
 
         var tempo = BPM / 4;
         var exBeat = checkBeatRandom(randomBeat, level);
-        BeatResult(exBeat, fullSnare, fullBass);
+        showBeat(exBeat, level, fillPattern);
         playBeatPattern(randomBeat, tempo, level, fillPattern,0);
     }
 }
