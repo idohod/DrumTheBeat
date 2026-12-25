@@ -155,17 +155,18 @@ function playTheFill(fillPattern, i) {
     }
 }
 
-// Highlights step i (0 to SIZE - 1) of the beat or the fill. i == SIZE is the end.
+// Highlights step i (0 to SIZE - 1) of the beat or the fill.
+// i == SIZE is the closing crash: the marker stays on the last column, inside the row.
 function marker(i, fromFill) {
 
-    // Each sheet lays its notes out in SIZE equal columns, so a percentage of the
-    // sheet stays on the note at any width. After the last note, mark the end line.
     const notes = document.getElementById(fromFill ? "Tom1container" : "HHcontainer");
     // The + 0.5 points at the middle of the column, where the note is drawn.
-    const column = i < SIZE ? i + 0.5 : SIZE;
+    const column = Math.min(i, SIZE - 1) + 0.5;
 
     // Move the marker into the sheet being played, so its height matches that sheet.
     notes.parentElement.appendChild(theMarker);
-    theMarker.style.left = `${100 * column / SIZE}%`;
+    // The notes fill the sheet except 1px on each side (see #HHcontainer in the CSS),
+    // so this stays on the column at any width.
+    theMarker.style.left = `calc(1px + (100% - 2px) * ${column / SIZE})`;
     theMarker.style.visibility = "visible";
 }
