@@ -69,7 +69,7 @@ document.getElementById("clear").addEventListener('click', function () {
         hideAll(temp[i]);
 
     toPauseAll = true;
-    currentPattern = null;
+    currentPattern = null; // the sheet is empty, so there is nothing to save
     stopPlaying();
 
     theMarker.style.transform = `translateX(0px) translateY(0px)`;
@@ -78,6 +78,7 @@ document.getElementById("clear").addEventListener('click', function () {
     const input = document.getElementById("BPM");
     input.value = 0;
 });
+// Stop the beat and fill timers. Used by Clear and when a favourite is played
 function stopPlaying() {
     stillPlaying = false;
     clearInterval(beatInterval);
@@ -101,6 +102,8 @@ function setDifficulty(level, flag) {
     setHHVis(allBeat[0], level);
     BeatVisibility(allBeat[1], allBeat[2], level, flag, theFill);
 
+    // Remember what is on the sheet so it can be saved as a favourite.
+    // slice() copies the arrays, so later changes to them don't change this pattern
     currentPattern = {
         level: level,
         bpm: Number(document.getElementById("BPM").value),

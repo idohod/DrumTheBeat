@@ -57,7 +57,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    grid-row: span 2;
+    grid-row: span 2; /* leaves room for the favourites under the sheets */
 }
 
 .sheets-panel {
@@ -361,7 +361,7 @@ footer div {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
         align-items: start;
-        grid-row: auto;
+        grid-row: auto; /* one column on small screens */
     }
 
     #spanBPM {
@@ -372,6 +372,7 @@ footer div {
         overflow-x: auto;
     }
 
+    /* name on its own line, so Play and Delete stay side by side */
     .favouriteTitle {
         flex-basis: 100%;
     }

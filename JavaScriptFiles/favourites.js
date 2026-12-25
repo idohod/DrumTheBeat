@@ -1,6 +1,10 @@
-// Favourites are kept in this browser with localStorage, not in a database.
+// Favourites: save the pattern on the sheet, list the saved ones, play one again, delete one.
+// They are kept in this browser with localStorage, not in a database, so they survive
+// a refresh but do not follow the drummer to another browser or device.
+// Each favourite is { id, name, level, bpm, beat, fill }.
 const FAVOURITES_KEY = "drumTheBeat.favourites";
 
+// The level values used in main.js, with the names shown in the list
 const levelNames = {
     beginner: "Beginner",
     advance: "Advance",
@@ -11,11 +15,13 @@ const favouriteName = document.getElementById("favouriteName");
 const favouriteMessage = document.getElementById("favouriteMessage");
 const favouritesList = document.getElementById("favouritesList");
 
+// A pattern is SIZE whole numbers from 0 to maxValue (beats use 0-2, fills use 0-4)
 function isPattern(arr, maxValue) {
     return Array.isArray(arr) && arr.length == SIZE &&
         arr.every(value => Number.isInteger(value) && value >= 0 && value <= maxValue);
 }
 
+// Check that a stored item has everything needed to play it
 function isFavourite(item) {
     return item != null && typeof item.id == "string" && typeof item.name == "string" &&
         Object.keys(levelNames).includes(item.level) &&
@@ -33,6 +39,7 @@ function readFavourites() {
     }
 }
 
+// Returns false when the browser refuses, for example when storage is full or blocked
 function writeFavourites(favourites) {
     try {
         localStorage.setItem(FAVOURITES_KEY, JSON.stringify(favourites));
@@ -43,6 +50,7 @@ function writeFavourites(favourites) {
     }
 }
 
+// Add the pattern on the sheet to the saved list
 function saveFavourite() {
     if (currentPattern == null) {
         favouriteMessage.textContent = "Choose a level to generate a pattern first.";
@@ -71,6 +79,7 @@ function saveFavourite() {
     }
 }
 
+// Put a saved pattern back on the sheet and play it at its saved speed
 function playFavourite(favourite) {
     stopPlaying();
 
@@ -84,9 +93,11 @@ function playFavourite(favourite) {
 
     document.getElementById("BPM").value = favourite.bpm;
     favouriteMessage.textContent = `Playing "${favourite.name}".`;
+    // true means use the patterns set above instead of generating new ones
     setDifficulty(level, true);
 }
 
+// Read the list again first, so changes made in another tab are not lost
 function deleteFavourite(favourite) {
     const remaining = readFavourites().filter(item => item.id != favourite.id);
 
@@ -96,6 +107,7 @@ function deleteFavourite(favourite) {
     }
 }
 
+// Make a Play or Delete button; the label includes the name for screen readers
 function favouriteButton(text, favourite, action) {
     const button = document.createElement("button");
     button.type = "button";
@@ -106,6 +118,7 @@ function favouriteButton(text, favourite, action) {
     return button;
 }
 
+// Rebuild the list from storage. Names use textContent so typed HTML is shown as plain text
 function showFavourites() {
     const favourites = readFavourites();
     favouritesList.innerHTML = "";
@@ -131,7 +144,7 @@ function showFavourites() {
 }
 
 document.getElementById("favouriteForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+    event.preventDefault(); // stop the form from reloading the page
     saveFavourite();
 });
 
