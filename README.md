@@ -23,7 +23,7 @@ This project is a web-based drum beat and fill generator, designed to help users
 2. Navigate to the project directory:
     cd DrumTheBeat
 
-3. Open index.html in your preferred browser to start using the drum beat and fill generator.
+3. Open DrumTheBeat.html in your preferred browser to start using the drum beat and fill generator.
 
 
 ## Future Enhancements
