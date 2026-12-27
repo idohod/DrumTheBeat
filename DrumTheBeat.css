@@ -1,29 +1,67 @@
+/*fonts: kept in the project, so they also work without internet*/
+@font-face {
+    font-family: 'Montserrat';
+    src: url("fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url("fonts/roboto-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/*colors: red is the main color, with one dark neutral and its lighter shades*/
+:root {
+    --red: #c71f1f;
+    --red-dark: #a31717;
+    --red-soft: #f9c6c1; /* the playback marker */
+    --dark: #2b2d33;
+    --dark-hover: #44474f;
+    --gray: #5f636d;
+    --line: #c9cbd1;
+    --hover: #f3f3f5;
+}
+
 /*nav*/
 nav {
-    background: linear-gradient(90deg, rgb(234, 77, 77), #c71f1f);
-    color: #fff;
-    padding: 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 112px;
+    padding: 8px 20px;
+    background: linear-gradient(90deg, rgb(234, 77, 77), var(--red));
+    color: white;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     text-align: center;
-    margin-bottom: 0px;
-
 }
 
 nav h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 32px;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    color: white;
 }
 
-nav div {
-    margin-top: 5px;
+nav p {
+    margin: 5px 0 0;
     font-size: 18px;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 400;
-    color: white;
-    font-style: bold;
+}
+
+/* The photo has a white background, so it sits in a white panel with a slanted edge */
+#drumsImg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 226px;
+    padding: 4px 14px 4px 54px;
+    background-color: white;
+    object-fit: cover; /* cuts the empty space above and below the drums */
+    clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
 }
 
 /*main page*/
@@ -33,7 +71,8 @@ nav div {
 }
 
 body {
-    font-family:' Roboto', sans-serif;
+    font-family: 'Roboto', sans-serif;
+    color: var(--dark);
     margin: 0;
     padding: 0;
     min-height: 100vh;
@@ -42,7 +81,7 @@ body {
 }
 
 main {
-    padding: 10px 20px;
+    padding: 14px 20px;
 }
 
 .app-layout {
@@ -56,7 +95,7 @@ main {
 .controls-panel {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 14px;
     grid-row: span 2; /* leaves room for the favourites under the sheets */
 }
 
@@ -79,7 +118,7 @@ main {
 .staff {
     width: 100%;
     height: 2px;
-    background-color: black;
+    background-color: var(--dark);
     position: absolute;
     z-index: 2;
 }
@@ -96,13 +135,13 @@ main {
     bottom: 0;
     height: calc(80% + 2px);
     width: 2px;
-    background-color: black;
+    background-color: var(--dark);
     z-index: 2;
 }
 #marker{
 
    
-    background-color:yellow;
+    background-color: var(--red-soft);
     border-radius: 20px;
     height: 100%;
     width: 30px;
@@ -133,12 +172,6 @@ main {
 
 .line4 {
     left: 100%; 
-}
-
-#musicStyle {
-    margin-left: 50%;
-    margin-top: 10px;
-    cursor: pointer;
 }
 
 .HHcontainer, .SnareContainer, .BassContainer,
@@ -190,46 +223,141 @@ main {
     visibility: hidden; 
 }
 
-/*buttons*/
+/*controls*/
 
-#spanBPM{
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 100%;
-    margin-bottom: 4px;
-    font-size: 20px;
+button, input {
+    font-family: inherit;
 }
 
-#BPM{
-    height: 28px;
-    width: 100%;
-    font-size: 20px;
-}
-
-button.musicStyle {
-    width: 100%;
-    height: 42px;
-    border: 1px solid gray;
-    background-color: #3498db;
-    color: #fff;
+button {
     cursor: pointer;
-    font-size: 18px;
-    border-radius: 5px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-
 }
 
-button:hover {
-    background-color: #2980b9;
+button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 2px;
 }
-.play{
 
-    top: 350px;
+#bpmControl {
+    display: grid;
+    grid-template-columns: auto 84px;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 8px;
 }
-#errorMassage{
-    color: red;
+
+#bpmControl label, #levelTitle {
     font-size: 16px;
+    font-weight: 700;
+}
+
+#BPM {
+    height: 36px;
+    width: 100%;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: inherit;
+    font-size: 18px;
+}
+
+#bpmSlider {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    accent-color: var(--red);
+    cursor: pointer;
+}
+
+.slider-range {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    margin-top: -6px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* The three levels are joined into one block; the chosen one is red */
+.level-group {
+    display: grid;
+}
+
+#levelTitle {
+    margin-bottom: 6px;
+}
+
+.levelButton {
+    height: 42px;
+    margin-top: -1px; /* neighbours share one border */
+    border: 1px solid var(--line);
+    background-color: white;
+    color: var(--dark);
+    font-size: 17px;
+}
+
+#beginner {
+    border-radius: 6px 6px 0 0;
+}
+
+#expert {
+    border-radius: 0 0 6px 6px;
+}
+
+.levelButton:hover {
+    background-color: var(--hover);
+}
+
+.levelButton[aria-pressed="true"] {
+    border-color: var(--red);
+    background-color: var(--red);
+    color: white;
+    font-weight: 700;
+}
+
+.levelButton:focus-visible {
+    z-index: 1;
+    position: relative;
+}
+
+.action-group {
+    display: grid;
+    gap: 8px;
+}
+
+#playAgain, #clear {
+    height: 42px;
+    border: 1px solid var(--dark);
+    border-radius: 6px;
+    font-size: 17px;
+}
+
+#playAgain {
+    background-color: var(--dark);
+    color: white;
+    font-weight: 700;
+}
+
+#playAgain:hover {
+    background-color: var(--dark-hover);
+}
+
+#clear {
+    background-color: white;
+    color: var(--dark);
+}
+
+#clear:hover {
+    background-color: var(--hover);
+}
+
+#errorMassage {
+    color: var(--red);
+    font-size: 15px;
+}
+
+#errorMassage:empty {
+    display: none;
 }
 
 /*favourites*/
@@ -254,22 +382,34 @@ button:hover {
     height: 34px;
     width: 220px;
     padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: inherit;
     font-size: 16px;
 }
 
 button.favouriteButton {
     height: 34px;
     padding: 0 14px;
-    border: 1px solid gray;
-    border-radius: 5px;
-    background-color: #3498db;
-    color: #fff;
-    cursor: pointer;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    background-color: var(--red);
+    color: white;
     font-size: 16px;
 }
 
 button.favouriteButton:hover {
-    background-color: #2980b9;
+    background-color: var(--red-dark);
+}
+
+button.deleteButton {
+    border-color: var(--line);
+    background-color: white;
+    color: var(--dark);
+}
+
+button.deleteButton:hover {
+    background-color: var(--hover);
 }
 
 #favouritesList {
@@ -286,7 +426,7 @@ button.favouriteButton:hover {
     align-items: center;
     gap: 8px;
     padding: 6px 0;
-    border-top: 1px solid lightgray;
+    border-top: 1px solid var(--line);
 }
 
 .favouriteTitle {
@@ -299,35 +439,13 @@ button.favouriteButton:hover {
     min-width: 130px;
 }
 
-/*images*/
-
-.image-gallery {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: auto;
-    padding: 0 20px 10px;
-}
-
-#gitarImg , #drumsImg ,#playDrumsImg{
-
-    height: 104px;
-    width: 160px;
-    background-color: #fff;
-    object-fit: cover;
-}
-
-#gitarImg:hover, #drumsImg:hover, #playDrumsImg:hover {
-    transform: scale(1.05);
-}
-
 /*fotter*/
 
 footer {
-    background-color: gray;
+    margin-top: auto; /* stays at the bottom of the window */
+    background-color: var(--dark);
     color: white;
-    padding: 5px;
+    padding: 10px 5px;
     text-align: center;
 
 }
@@ -346,10 +464,8 @@ footer div {
 }
 
 #email {
-    text-decoration: underline;
-    color: blue;
-    cursor: pointer;
-    font-weight: bold;
+    color: white;
+    font-weight: 700;
 }
 
 @media (max-width: 900px) {
@@ -358,14 +474,33 @@ footer div {
     }
 
     .controls-panel {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-        align-items: start;
         grid-row: auto; /* one column on small screens */
     }
 
-    #spanBPM {
+    /* levels side by side, then Play Again and Clear side by side */
+    .level-group {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #levelTitle {
         grid-column: 1 / -1;
+    }
+
+    .levelButton {
+        margin: 0 0 0 -1px;
+    }
+
+    #beginner {
+        margin-left: 0;
+        border-radius: 6px 0 0 6px;
+    }
+
+    #expert {
+        border-radius: 0 6px 6px 0;
+    }
+
+    .action-group {
+        grid-template-columns: 1fr 1fr;
     }
 
     .sheets-panel {
@@ -378,3 +513,26 @@ footer div {
     }
 }
 
+/* phones: the drums go beside the title instead of behind it */
+@media (max-width: 760px) {
+    nav {
+        justify-content: flex-start;
+        min-height: 92px;
+        padding: 8px 150px 8px 16px;
+        text-align: left;
+    }
+
+    nav h1 {
+        font-size: 22px;
+    }
+
+    nav p {
+        font-size: 16px;
+    }
+
+    #drumsImg {
+        width: 146px;
+        padding: 4px 6px 4px 28px;
+        clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
+    }
+}

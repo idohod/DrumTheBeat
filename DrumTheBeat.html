@@ -11,24 +11,36 @@
 
 <body>
     <nav>
-        <h1>Drum The Beat !</h1>
-        <div>Let's start playing!</div>
+        <div class="nav-text">
+            <h1>Drum The Beat !</h1>
+            <p>Let's start playing!</p>
+        </div>
+        <img id="drumsImg" src="images/drums.png" alt="Red drum kit">
     </nav>
 
     <main>
         <div class="app-layout">
             <aside class="controls-panel">
-                <span id="spanBPM">
-                    <label for="BPM">BPM:</label>
-                    <input type="number" id="BPM" required="required" placeholder="YourBPM">
-                    <span id="errorMassage">Enter BPM and choose Level</span>
-                </span>
+                <div id="bpmControl">
+                    <label for="BPM">BPM</label>
+                    <input type="number" id="BPM" min="1" value="100">
+                    <!-- main.js keeps the slider and the box on the same speed -->
+                    <input type="range" id="bpmSlider" min="40" max="200" value="100" aria-label="BPM slider">
+                    <div class="slider-range" aria-hidden="true"><span>40</span><span>200</span></div>
+                </div>
 
-                <button class="musicStyle" id="beginner" type="submit">Beginner</button>
-                <button class="musicStyle" id="advance" type="submit">Advance</button>
-                <button class="musicStyle" id="expert" type="submit">Expert</button>
-                <button class="musicStyle" id="playAgain" type="submit">Play Again</button>
-                <button class="musicStyle" id="clear" type="submit">Clear</button>
+                <div class="level-group" role="group" aria-labelledby="levelTitle">
+                    <span id="levelTitle">Level</span>
+                    <button class="levelButton" id="beginner" type="button" aria-pressed="false">Beginner</button>
+                    <button class="levelButton" id="advance" type="button" aria-pressed="false">Advanced</button>
+                    <button class="levelButton" id="expert" type="button" aria-pressed="false">Expert</button>
+                </div>
+                <span id="errorMassage" role="status"></span>
+
+                <div class="action-group">
+                    <button id="playAgain" type="button">Play Again</button>
+                    <button id="clear" type="button">Clear</button>
+                </div>
             </aside>
 
             <article class="sheets-panel">
@@ -197,15 +209,10 @@
             </section>
         </div>
     </main>
-    <section class="image-gallery">
-        <img id="drumsImg" src="images/drums.png" alt="drums">
-        <img id="gitarImg" src="images/gitar.jpg" alt="gitar">
-        <img id="playDrumsImg" src="images/playDrums.jpeg" alt="playDrums">
-    </section>
     <footer>
         <p>Good luck and enjoy your playing time!</p>
         <div>For any issue, contact us:
-            <span id="email">idohod105@gmail.com</span>
+            <a id="email" href="mailto:idohod105@gmail.com">idohod105@gmail.com</a>
         </div>
     </footer>
 
