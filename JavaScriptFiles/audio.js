@@ -104,10 +104,10 @@ function ClearPattern(fillPattern) {
     });
 }
 
-// Plays the fill once. The beat goes on in the long gaps of the fill
+// Plays the fill once. The beat goes on until the first fill note
 function playFillPattern(interval, fillPattern, beatPattern, level) {
     let i = 0;
-    const gaps = findGaps(fillPattern);
+    const fillStart = findFillStart(fillPattern);
 
     FloorElement.volume = volumes.FloorVolume;
     SnareElement.volume = volumes.snareVolume;
@@ -125,7 +125,7 @@ function playFillPattern(interval, fillPattern, beatPattern, level) {
 
             stillPlaying = false;
         }
-        if (gaps[i]) {
+        if (i < fillStart) {
             HHaudio(i, level);
             BassAndSnareAudio(i, beatPattern);
         }

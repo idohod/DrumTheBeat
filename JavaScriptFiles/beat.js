@@ -39,15 +39,15 @@ function showBeatRow(row, beatPattern, level) {
     return notes;
 }
 
-// Show the same beat in every beat bar, and in the long gaps of the fill
+// Show the same beat in every beat bar, and in the fill row until the fill starts
 function showBeat(beatPattern, level, fillPattern) {
     for (let bar = 1; bar <= BEAT_BARS; bar++)
         showBeatRow(bar, beatPattern, level);
 
-    // In the fill row, keep only the beat notes that are in a long gap
-    const gaps = findGaps(fillPattern);
+    // In the fill row, keep only the beat notes before the first fill note
+    const fillStart = findFillStart(fillPattern);
     showBeatRow("Fill", beatPattern, level).forEach(notes => {
-        hideAll(Array.from(notes).filter((note, i) => !gaps[i]));
+        hideAll(Array.from(notes).slice(fillStart));
     });
 }
 
