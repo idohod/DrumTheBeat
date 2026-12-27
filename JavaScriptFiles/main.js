@@ -1,6 +1,5 @@
 const SIZE = 16;
 const BEAT_BARS = 3; // the same beat is shown and played this many times before the fill
-const MIN_EMPTY = 4; // a gap in the fill at least this many columns long is filled with the beat
 var flag;
 var level;
 var currentPattern; // the pattern on the sheet, with its level and speed
