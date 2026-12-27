@@ -48,21 +48,11 @@ function setFill(fullTom1, fullTom2, fullSnare1, fullFloor, level, flag) {
     }
 }
 
-// Find the long gaps in the fill: returns SIZE true/false values, true for each step
-// that is part of MIN_EMPTY or more empty steps in a row. The beat goes on in those steps.
-function findGaps(fillPattern) {
-    const gaps = Array(SIZE).fill(false);
-    let start = 0; // where the current run of empty steps began
-
-    for (let i = 0; i <= SIZE; i++) {
-        if (i < SIZE && fillPattern[i] == 0)
-            continue;
-        // The run ended just before i, so mark it if it is long enough
-        if (i - start >= MIN_EMPTY)
-            gaps.fill(true, start, i);
-        start = i + 1;
-    }
-    return gaps;
+// The step of the fill's first note, or SIZE when the fill has no notes.
+// The beat goes on until this step. Empty steps after it stay empty.
+function findFillStart(fillPattern) {
+    const start = fillPattern.findIndex(note => note != 0);
+    return start == -1 ? SIZE : start;
 }
 
 function easyFills() {
