@@ -7,7 +7,7 @@ const FAVOURITES_KEY = "drumTheBeat.favourites";
 // The level values used in main.js, with the names shown in the list
 const levelNames = {
     beginner: "Beginner",
-    advance: "Advance",
+    advance: "Advanced",
     Expert: "Expert"
 };
 
@@ -91,7 +91,7 @@ function playFavourite(favourite) {
     advanceFill = favourite.fill.slice();
     expertFill = favourite.fill.slice();
 
-    document.getElementById("BPM").value = favourite.bpm;
+    setBPM(favourite.bpm);
     favouriteMessage.textContent = `Playing "${favourite.name}".`;
     // true means use the patterns set above instead of generating new ones
     setDifficulty(level, true);
@@ -134,9 +134,11 @@ function showFavourites() {
         details.className = "favouriteDetails";
         details.textContent = `${levelNames[favourite.level]}, ${favourite.bpm} BPM`;
 
+        const deleteButton = favouriteButton("Delete", favourite, deleteFavourite);
+        deleteButton.classList.add("deleteButton");
+
         row.append(name, details,
-            favouriteButton("Play", favourite, playFavourite),
-            favouriteButton("Delete", favourite, deleteFavourite));
+            favouriteButton("Play", favourite, playFavourite), deleteButton);
         favouritesList.appendChild(row);
     });
 

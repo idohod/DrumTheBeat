@@ -5,6 +5,33 @@ var flag;
 var level;
 var currentPattern; // the pattern on the sheet, with its level and speed
 
+const bpmBox = document.getElementById("BPM");
+const bpmSlider = document.getElementById("bpmSlider");
+
+// The box can hold any speed. The slider stops at its own ends when the speed is outside its range
+function moveSliderToBox() {
+    if (Number(bpmBox.value) > 0)
+        bpmSlider.value = bpmBox.value;
+}
+
+function setBPM(bpm) {
+    bpmBox.value = bpm;
+    moveSliderToBox();
+}
+
+bpmBox.addEventListener('input', moveSliderToBox);
+bpmSlider.addEventListener('input', function () {
+    bpmBox.value = bpmSlider.value;
+});
+moveSliderToBox(); // some browsers keep the typed speed after a refresh
+
+// Highlight the button of the level on the sheet
+function showLevel(level) {
+    document.querySelectorAll(".levelButton").forEach(button => {
+        button.setAttribute("aria-pressed", button.id == level.toLowerCase());
+    });
+}
+
 function generate(id, name, text) {
     const container = document.getElementById(id);
     container.innerHTML = '';
@@ -26,7 +53,7 @@ document.getElementById("playAgain").addEventListener('click', function () {
     toPauseAll = false;
 
     if (randomBeat == null || easyBeat == null) {
-        errorMessage.innerHTML = "must enter BPM and chose level first!";
+        errorMessage.innerHTML = "Choose a level first.";
         return;
     }
     else
@@ -76,8 +103,8 @@ document.getElementById("clear").addEventListener('click', function () {
     theMarker.style.transform = `translateX(0px) translateY(0px)`;
     theMarker.style.visibility = "hidden";
 
-    const input = document.getElementById("BPM");
-    input.value = 0;
+    errorMessage.innerHTML = '';
+    setBPM(bpmBox.defaultValue); // back to the starting speed set in the HTML
 });
 // Stop the beat and fill timers. Used by Clear and when a favourite is played
 function stopPlaying() {
@@ -91,6 +118,8 @@ function setDifficulty(level, flag) {
     var BPM = getBMP();
     if (BPM == 0)
         return;
+
+    showLevel(level);
 
     if (level == "beginner")
         var allFill = genBeginner();

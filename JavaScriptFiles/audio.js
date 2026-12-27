@@ -35,7 +35,7 @@ function getBMP() {
         return 60000 / value;
     }
     else {
-        errorMessage.innerHTML = "must enter BPM!"
+        errorMessage.innerHTML = "Enter a BPM above 0."
         return 0;
     }
 }
